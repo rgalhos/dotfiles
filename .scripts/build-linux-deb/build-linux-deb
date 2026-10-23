@@ -1,0 +1,29 @@
+#!/bin/bash
+
+_dir=$(dirname "${BASH_SOURCE[0]}")
+
+podman build -t build-linux-deb --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" "$_dir"
+
+printf "
+\n\n\n\n
+make O=/build/out olddefconfig && \\
+make  O=/build/out -j\$(nproc) bindeb-pkg
+mkdir -p /src/out
+cp -r /build/* /src/out
+\n\n\n\n
+"
+
+mkdir -p /tmp/kernel-build/out
+mkdir -p "$(pwd)/dist"
+
+podman run \
+    --rm -it \
+    --userns=keep-id \
+    -e MAKEFLAGS="$MAKEFLAGS" \
+    -e ARCHFLAGS="$ARCHFLAGS" \
+    -e CFLAGS="$CFLAGS" \
+    -v "/proc/config.gz:/proc/config.gz" \
+    -v "$(pwd):/src:Z" \
+    -v "$(pwd)/dist:/dist:Z" \
+    --tmpfs /build:rw,exec,size=16G \
+    build-linux-deb "$@"

@@ -87,6 +87,9 @@ export TERMINAL=kitty
 [ -n "$DISPLAY" ] && export VISUAL=vim
 [ -n "$DISPLAY" ] && export BROWSER=zen-browser
 
+export UID
+export GID
+
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
 export MAKEFLAGS="-j$(nproc)"

@@ -1,0 +1,45 @@
+FROM docker.io/library/debian:13-slim
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential \
+        bc \
+        bison \
+        flex \
+        cpio \
+        kmod \
+        rsync \
+        git \
+        ca-certificates \
+        python3 \
+        perl \
+        dwarves \
+        libelf-dev \
+        libdw-dev \
+        libssl-dev \
+        libncurses-dev \
+        debhelper \
+        dpkg-dev \
+        fakeroot \
+        xz-utils \
+        zstd \
+        lz4 \
+        gzip \
+        ccache \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG UID=1000
+ARG GID=1000
+RUN groupadd -g "${GID}" builder \
+    && useradd -m -u "${UID}" -g "${GID}" -s /bin/bash builder
+
+ENV CCACHE_DIR=/home/builder/.ccache \
+    PATH=/usr/lib/ccache:${PATH}
+
+USER builder
+WORKDIR /src
+
+CMD ["/bin/bash"]
