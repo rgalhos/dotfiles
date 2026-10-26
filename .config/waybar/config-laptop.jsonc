@@ -2,11 +2,24 @@
   "modules-right": [
     "privacy",
     "custom/notification",
-    "wireplumber",
-    "memory",
+    "group/stats",
     "tray",
     "clock",
     "battery",
     "group/group-power",
   ],
+
+  "group/stats": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 500,
+      "transition-left-to-right": false,
+    },
+    "modules": [
+      "wireplumber",
+      "memory",
+      "network",
+      "cpu",
+    ],
+  },
 }

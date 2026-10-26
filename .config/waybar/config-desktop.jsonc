@@ -3,12 +3,11 @@
     "privacy",
     "custom/notification",
     "network",
-    "wireplumber",
     "cpu",
     "memory",
+    "wireplumber",
     "tray",
     "clock",
-    "battery",
     "group/group-power",
   ],
 }

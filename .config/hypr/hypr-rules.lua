@@ -139,6 +139,13 @@ hl.window_rule({
     fullscreen = true,
 })
 
+hl.window_rule({
+    match = { class = "^hyprland-share-picker$" },
+    center = true,
+    size = { 700, 350 },
+    no_screen_share = true,
+})
+
 --end Window Rules
 ---------------------------------------------------------------
 

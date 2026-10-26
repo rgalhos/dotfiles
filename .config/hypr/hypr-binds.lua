@@ -162,6 +162,9 @@ end, { locked = true })
 hl.bind(MOD .. " + KP_Left", exec("hyprshade on eink"), { locked = true })
 hl.bind(MOD .. " + KP_Right", exec("hyprshade off"), { locked = true })
 
+hl.bind("XF86MonBrightnessUp", exec("brightnessctl s 10%+"))
+hl.bind("XF86MonBrightnessDown", exec("brightnessctl s 10%-"))
+
 -- Changing volume and unmuting audio plays a sound (ocean sound pack comes with plasma 6);
 hl.bind(MOD .. " + XF86AudioRaiseVolume", function()
     hl.dispatch(exec("wpctl set-mute @DEFAULT_SINK@ 0"))
