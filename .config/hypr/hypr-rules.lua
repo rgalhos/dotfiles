@@ -2,7 +2,7 @@
 --begin Window Rules
 
 hl.layer_rule({
-    match = { namespace = "^rofi$" },
+    match = { namespace = "^(rofi|zunder)$" },
     blur = true,
     --xray = true,
     no_screen_share = true
@@ -14,8 +14,9 @@ hl.layer_rule({
 })
 
 hl.layer_rule({
-    match = { namespace = "^(waybar|swayosd|swaync-control-center|swaync-notification-window)$" },
+    match = { namespace = "^(waybar|swayosd|swaync-control-center|swaync-notification-window|quickshell|sekaipop-.*)$" },
     blur = true,
+    blur_popups = true,
     ignore_alpha = 0,
 })
 
@@ -165,6 +166,7 @@ hl.window_rule({
     idle_inhibit = "focus",
     immediate = true,
 })
+
 hl.window_rule({
     match = { xdg_tag = "^proton-game$" },
     workspace = gameWorkspace .. " silent",
@@ -181,16 +183,36 @@ hl.window_rule({ match = { class = "^steam$", title = "^Special Offers.+$" }, wo
 hl.window_rule({ match = { class = "^steam$", title = "^Friends List$" }, workspace = "8 silent" })
 hl.window_rule({ match = { class = "^$", title = "^Steam$" }, workspace = "8 silent" })
 
+hl.window_rule({
+    match = { class = "^steam$", title = "^notificationtoasts*$" },
+    pin = true,
+    no_screen_share = true,
+    no_initial_focus = true,
+})
+
+
 --end Rules for steam games
 ---------------------------------------------------------------
 
 ---------------------------------------------------------------
 --begin Rules for workspaces
 
-hl.workspace_rule({
-    workspace = "special:3spotify",
-    on_created_empty = "spotify --enable-features=UseOzonePlatform --ozone-platform=wayland",
-})
+local workspace_programs = {
+    ["special:2discord"] = { "command -v vesktop && pgrep vesktop || sh vesktop" },
+    ["special:3spotify"] = { "pgrep spotify || spotify --enable-features=UseOzonePlatform --ozone-platform=wayland" },
+}
+
+hl.on("workspace.created", function(ws)
+    local program = workspace_programs[ws.name]
+    if program == nil then return end
+
+    local cmd = table.unpack(program)
+    local rules = {
+        workspace = ws.name .. " silent"
+    }
+
+    hl.exec_cmd(cmd, rules)
+end)
 
 --end Rules for workspaces
 ---------------------------------------------------------------

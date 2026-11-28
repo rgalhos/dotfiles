@@ -1,5 +1,4 @@
-require("config-desktop")
---require("config-laptop")
+local USE_QUICKSHELL = true
 
 -- https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
@@ -12,7 +11,14 @@ hl.monitor({
 })
 
 hl.monitor({
-  output = "desc:Dell Inc. DELL P2425HE FVSFV34",
+  output = "desc:Dell Inc. DELL P2422HE FVW89M3",
+  mode = "preferred",
+  position = "-1920x-125",
+  scale = 1,
+})
+
+hl.monitor({
+  output = "desc:Dell Inc. DELL P2422HE 7SSFV34",
   mode = "preferred",
   position = "-1920x-125",
   scale = 1,
@@ -29,7 +35,7 @@ hl.monitor({
   output = "",
   mode = "preferred",
   position = "auto",
-  scale = "auto",
+  scale = 1,
 })
 
 ---------------------------------------------------------------
@@ -58,28 +64,55 @@ require("hypr-plugins")
 ---------------------------------------------------------------
 
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+hl.env("QS_ICON_THEME", "Papirus-Dark")
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
   hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
   hl.exec_cmd("/usr/lib/xdg-desktop-portal-hyprland")
   hl.exec_cmd("/usr/lib/xdg-desktop-portal")
-  hl.exec_cmd("waybar")
   hl.exec_cmd("swaync")
   hl.exec_cmd("hypridle")
-  hl.exec_cmd("hyprpaper")
   hl.exec_cmd("hyprsunset")
   hl.exec_cmd("nm-applet")
   hl.exec_cmd("blueman-applet")
   hl.exec_cmd("swayosd-server")
   hl.exec_cmd("kdeconnect-indicator")
-  hl.exec_cmd("hyprpm reload dynamic-cursors")
   hl.exec_cmd("kdeconnect-cli --refresh")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
   hl.exec_cmd("wayscriber --no-tray --no-resume-session --daemon")
+
+  if USE_QUICKSHELL then
+    hl.exec_cmd("qs -p ~/.config/quickshell")
+  else
+    hl.exec_cmd("waybar")
+    hl.exec_cmd("hyprpaper")
+  end
 end)
+
+hl.on("hyprland.start", function()
+    hl.exec_cmd("systemctl --user start hyprland-session.target")
+end)
+
+hl.on("hyprland.shutdown", function()
+    os.execute("systemctl --user stop graphical-session.target")
+end)
+
+local handle = io.popen("hostnamectl chassis 2>&1")
+if handle ~= nil then
+  local chassis = handle:read("*a"):gsub("%s+$", "")
+  handle:close()
+
+  if chassis == "laptop" then
+    require("config-laptop")
+  else
+    require("config-desktop")
+  end
+end
 
 ---------------------------------------------------------------
 --begin Variables

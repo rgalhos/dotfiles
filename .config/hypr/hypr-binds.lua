@@ -148,17 +148,9 @@ hl.bind(MOD .. " + KP_Subtract", exec("ddcutil setvcp 0x60 0x0f"), { locked = tr
 hl.bind(MOD .. " + KP_Add", exec("ddcutil setvcp 0x60 0x10"), { locked = true })                     -- USB-C / KVM
 hl.bind(MOD .. " + CTRL + KP_Enter", exec("sleep 1 && hyprctl dispatch dpms on"), { locked = true }) -- Force the monitor to turn on because M34WQ built-in KVM is weird
 
-hl.bind(MOD .. " + KP_Home", function()
-    hl.dispatch(exec("hyprctl hyprsunset temperature -500"))
-    hl.dispatch(exec(
-        [[swayosd-client --custom-icon weather-clear-night --custom-message "$(hyprctl hyprsunset temperature)K"]]))
-end, { locked = true })
+hl.bind(MOD .. " + KP_Home", exec("hyprctl hyprsunset temperature -500"), { locked = true })
 hl.bind(MOD .. " + KP_Up", exec("hyprctl hyprsunset identity"), { locked = true })
-hl.bind(MOD .. " + KP_Prior", function()
-    hl.dispatch(exec("hyprctl hyprsunset temperature +500"))
-    hl.dispatch(exec(
-        [[swayosd-client --custom-icon weather-clear-night --custom-message "$(hyprctl hyprsunset temperature)K"]]))
-end, { locked = true })
+hl.bind(MOD .. " + KP_Prior", exec("hyprctl hyprsunset temperature +500"), { locked = true })
 hl.bind(MOD .. " + KP_Left", exec("hyprshade on eink"), { locked = true })
 hl.bind(MOD .. " + KP_Right", exec("hyprshade off"), { locked = true })
 
@@ -169,7 +161,6 @@ hl.bind("XF86MonBrightnessDown", exec("brightnessctl s 10%-"))
 hl.bind(MOD .. " + XF86AudioRaiseVolume", function()
     hl.dispatch(exec("wpctl set-mute @DEFAULT_SINK@ 0"))
     hl.dispatch(exec("wpctl set-volume -l 1.25 @DEFAULT_AUDIO_SINK@ 5%+"))
-    hl.dispatch(exec("swayosd-client --output-volume +0"))
     hl.dispatch(exec("pw-cat --volume 0.6 -p /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"))
 end, { locked = true, repeating = true })
 
@@ -181,39 +172,29 @@ hl.bind("CTRL + XF86AudioLowerVolume", exec("playerctl -p spotify volume .05-"),
 hl.bind("XF86AudioRaiseVolume", function()
     hl.dispatch(exec("wpctl set-mute @DEFAULT_SINK@ 0"))
     hl.dispatch(exec("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"))
-    hl.dispatch(exec("swayosd-client --output-volume +0"))
     hl.dispatch(exec("pw-cat --volume 0.6 -p /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"))
 end, { locked = true, repeating = true })
 
 hl.bind("XF86AudioLowerVolume", function()
     hl.dispatch(exec("wpctl set-mute @DEFAULT_SINK@ 0"))
-    -- hl.dispatch(exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
-    hl.dispatch(exec("swayosd-client --output-volume -5"))
+    hl.dispatch(exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
     hl.dispatch(exec("pw-cat --volume 0.6 -p /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"))
 end, { locked = true, repeating = true })
 
--- hl.bind("XF86AudioMute", exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
 hl.bind("XF86AudioMute", function()
-    hl.dispatch(exec("swayosd-client --output-volume mute-toggle"))
+    hl.dispatch(exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
     hl.dispatch(exec("pw-cat --volume 0.6 -p /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"))
 end, { locked = true })
 
-hl.bind(MOD .. " + CTRL + apostrophe", exec("swayosd-client --playerctl=play-pause --player spotify"),
+hl.bind(MOD .. " + CTRL + apostrophe", exec("playerctl play-pause --player spotify"),
     { locked = true })
 hl.bind(MOD .. " + apostrophe", exec("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPlay", exec("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext", exec("playerctl next"), { locked = true })
 hl.bind("XF86AudioPrev", exec("playerctl previous"), { locked = true })
 
-hl.bind("XF86AudioMicMute", function()
-    hl.dispatch(exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"))
-    hl.dispatch(exec("swayosd-client --input-volume +0"))
-end, { locked = true })
-
-hl.bind(MOD .. " + period", function()
-    hl.dispatch(exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"))
-    hl.dispatch(exec("swayosd-client --input-volume +0"))
-end, { locked = true })
+hl.bind("XF86AudioMicMute", exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
+hl.bind(MOD .. " + period", exec("wpctl set-mute @DEFAULT_SOURCE@ toggle"), { locked = true })
 
 -- PrtSc lets you select a region, SHIFT+PrtSc prints the active window, MOD+PrtSc prints the whole screeen
 hl.bind("Print", exec([[

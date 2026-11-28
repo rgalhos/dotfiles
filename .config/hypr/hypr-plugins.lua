@@ -17,13 +17,17 @@ if hl.plugin.dynamic_cursors then
                 mode = "tilt",
                 shake = {
                     enabled = true,
-                    threshold = 6.0,
+                    threshold = 5.0,
                     limit = 3.0,
                     timeout = 500,
                     effects = true,
                 },
                 tilt = {
                     activation = "negative_quadratic",
+                },
+                hyprcursor = {
+                    enabled = true,
+                    resolution = 64,
                 },
             }
         }
@@ -44,6 +48,10 @@ if hl.plugin.hyprglass then
     hg.layer("swayosd")
     hg.layer("swaync-notification-window")
     hg.layer("swaync-control-center")
+    hg.layer("quickshell")
+    hg.layer("sekaipop-wallpaper")
+    hg.layer("sekaipop-calendar")
+    hg.layer("sekaipop-clock")
 
     -- hg.layer("waybar", { preset = "contrasted", mask_threshold = 0.5 })
 end
