@@ -1,49 +1,12 @@
 local USE_QUICKSHELL = true
 
--- https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({
-  output = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. M34WQ 0x00000020",
-  mode = "3440x1440@144.00101Hz",
-  position = "0x0",
-  scale = 1,
-  bitdepth = 10,
-  vrr = 2,
-})
-
-hl.monitor({
-  output = "desc:Dell Inc. DELL P2422HE FVW89M3",
-  mode = "preferred",
-  position = "-1920x-125",
-  scale = 1,
-})
-
-hl.monitor({
-  output = "desc:Dell Inc. DELL P2422HE 7SSFV34",
-  mode = "preferred",
-  position = "-1920x-125",
-  scale = 1,
-})
-
-hl.monitor({
-  output = "desc:AU Optronics 0xD9A3",
-  mode = "preferred",
-  position = "0x0",
-  scale = 1,
-})
-
-hl.monitor({
-  output = "",
-  mode = "preferred",
-  position = "auto",
-  scale = 1,
-})
-
 ---------------------------------------------------------------
 --begin Consts
 
 MOD           = "SUPER"
 terminal      = "kitty"
 fileManager   = "nautilus --new-window"
+--menu          = "~/Projects/zunder/target/debug/zunder show"
 menu          = "rofi -combi-modi 'drun,window' -show combi -emoji-mode copy -no-show-match -no-sort -no-persist-history"
 gameWorkspace = 9
 
@@ -56,6 +19,7 @@ sqAppH        = "monitor_h*0.8"
 rcAppW        = "monitor_h*0.8"
 rcAppH        = "monitor_h*0.6"
 
+require("hypr-monitors")
 require("hypr-binds")
 require("hypr-rules")
 require("hypr-plugins")
@@ -66,8 +30,10 @@ require("hypr-plugins")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
+hl.env("GDK_BACKEND", "wayland,x11,*")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("QS_ICON_THEME", "Papirus-Dark")
+hl.env("GTK_THEME", "catppuccin-mocha-mauve-standard+default:dark")
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
@@ -85,6 +51,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
   hl.exec_cmd("wayscriber --no-tray --no-resume-session --daemon")
+  --hl.exec_cmd("~/Projects/zunder/target/debug/zunder server")
 
   if USE_QUICKSHELL then
     hl.exec_cmd("qs -p ~/.config/quickshell")
@@ -147,7 +114,7 @@ hl.config({
   dwindle = {
     preserve_split = true,
   },
-
+ 
   input = {
     kb_layout    = "br,us",
     kb_variant   = "",
@@ -171,6 +138,7 @@ hl.config({
 
   binds = {
     hide_special_on_workspace_change = true,
+    allow_pin_fullscreen = true,
   },
 
   animations = {
@@ -185,6 +153,10 @@ hl.config({
       render_power = 3,
       color = "rgba(1a1a1aee)",
     },
+    blur = {
+      passes   = 4,
+      vibrancy = 0.1696,
+    }
   },
 
   misc = {

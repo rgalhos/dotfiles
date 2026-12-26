@@ -1,5 +1,3 @@
-hl.env("GTK_THEME", "catppuccin-mocha-mauve-standard+default:dark")
-
 hl.on("hyprland.start", function()
   hl.exec_cmd("steam")
 end)

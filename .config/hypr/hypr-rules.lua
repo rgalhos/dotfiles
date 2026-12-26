@@ -155,6 +155,7 @@ hl.window_rule({
 
 hl.window_rule({ match = { xdg_tag = "^proton-game$" }, content = "game" })
 hl.window_rule({ match = { class = "^steam_app_.*$" }, content = "game" })
+hl.window_rule({ match = { title = "^[Ss]team_app_.*$" }, content = "game" })
 hl.window_rule({ match = { class = "^gamescope$" }, content = "game" })
 hl.window_rule({ match = { class = "^tf_linux64$" }, content = "game" })
 hl.window_rule({ match = { class = "^cs2$" }, content = "game" })
