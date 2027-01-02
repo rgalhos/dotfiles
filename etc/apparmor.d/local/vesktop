@@ -1,0 +1,3 @@
+  # @todo also needs dbus but i dont use these features so wtv
+
+  owner @{run}/user/@{uid}/vesktop.sock rw,

@@ -1,0 +1,3 @@
+  /nvme1n1/ISOs/** rw,
+  /nvme1n1/qemu-images/** rw,
+  @{HOME}/.qemu-images/** rw,
